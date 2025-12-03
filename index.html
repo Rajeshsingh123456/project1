@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bakevo-Style Hero Reveal</title>
+<style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: white;
+    }
+
+    .hero-slider {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height:100%;
+      background-size:cover;
+      background-position: center;
+      top: 10;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slice-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .slice {
+      flex: 1;
+      background-size: cover;
+      background-clip: content-box;
+      background-position: center;
+      transform: translateY(100%);
+      opacity: 0;
+      animation: sliceReveal 1s forwards ease;
+    }
+
+    @keyframes sliceReveal {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      z-index: 2;
+      padding: 20px 40px;
+    
+    }
+.hero-content h1,
+.hero-content p,
+.hero-content .subheading {
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+    .hero-content .subheading {
+      font-family: cursive;
+      color: #e74c3c;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      font-family: Georgia, serif;
+    }
+  .hero-slide-content::before {
+   display: none; /* Overlay band */
+}
+
+.hero-slide-content {
+  background: none !important; /* Box color hata do */
+  padding: 0; /* Extra padding bhi kam kar do */
+  box-shadow: none; /* Shadow bhi remove kar do */
+}
+
+    .hero-content .description {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      font-weight: bold;
+      font-family: Georgia, serif;
+     
+    }
+
+    .order-btn {
+      background-color: #1d4d3f;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .order-btn:hover {
+      background-color: #145e3d;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: white;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .arrow.prev {
+      left: 20px;
+    }
+
+    .arrow.next {
+      right: 20px;
+    }
+
+.about-section {
+  padding: 60px ;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.left, .right {
+  flex: 1 1 45%;
+  position: relative;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.image-circle {
+  width: 500px;
+  border: 3px dotted orange;
+   transition: transform 0.3s ease;
+  height: 450px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+.image-circle:hover {
+  transform: scaleX(1.2);
+  border-radius: 50% / 40%;
+}
+
+.image-circle .pastries {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 50px);
+  width: 150px;
+}
+
+.right .text-block {
+  padding-left: 50px;
+  
+}
+
+.about-label {
+  font-family: 'Dancing Script', cursive;
+  color: #d1421a;
+  font-size: 26px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: #153b2f;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-weight: 500;
+  color: #153b2f;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.para {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #153b2f;
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.cookie {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  width: 120px;
+}
+.cookie:hover{
+    transform: scaleX(1.2);
+  border-radius: 50% / 40%;
+}
+
+.choco {
+  position: absolute;
+  top: 300px;
+  width: 100px;
+  right: 100px;
+}
+
+.choco:hover{
+    transform: scaleX(1.2);
+  border-radius: 50% / 40%;
+}
+
+
+.back-to-top {
+  position: absolute;
+  right: -100px;
+  top: 120px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 18px;
+  font-weight: bold;
+  color: #153b2f;
+}
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left, .right {
+    flex: 1 1 100%;
+    margin-bottom: 30px;
+  }
+  .badge {
+    display: none;
+  }
+  .back-to-top {
+    display: none;
+  }
+  .cookie {
+    display: none;
+  }
+}
+
+
+/* 
+feature section  */
+
+
+.features {
+    background: #fff7f3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 60px;
+    flex-wrap: wrap;
+  }
+
+  .feature-box {
+    display: flex;
+    align-items: center;
+    max-width: 400px;
+    flex: 1 1 300px;
+    animation: fadeInUp 1s ease forwards;
+    transition: transform 0.3s ease;
+  }
+
+  .feature-box:hover {
+    transform: translateY(-5px);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    margin-right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #f2572d; /* orange */
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    transition: transform 0.3s ease;
+  }
+
+  .icon i {
+    color: #fff;
+    font-size: 30px;
+    transition: transform 0.3s ease;
+  }
+
+  /* Hover effect on icon */
+  .feature-box:hover .icon {
+    transform: scale(1.1);
+  }
+
+  .feature-box:hover .icon i {
+    transform: scale(1.15);
+  }
+
+  .content h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+    font-family: "Roboto", sans-serif;
+  }
+
+  .content p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.5;
+    font-family: "Roboto", sans-serif;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media(max-width: 900px){
+    .features { 
+      padding: 40px 5%; 
+      flex-direction: column; 
+      align-items: start;
+    }
+    .feature-box { margin-bottom: 20px; }
+  }
+
+
+
+  /* menu section  */
+  .menu {
+    padding: 80px 10%;
+    text-align: center;
+  }
+
+  .menu-header .subtitle {
+    color: #f2572d;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .menu-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #123123;
+    margin-bottom: 50px;
+    line-height: 1.3;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .menu-card {
+    background: #fff7f3;
+    border-radius: 15px;
+    padding: 25px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .image-box {
+    position: relative;
+    top: 30px;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-box img {
+    max-height: 200px;
+    transition: opacity 0.5s ease;
+    position: absolute;
+  }
+
+  .img-hover {
+    opacity: 0;
+  }
+
+  .menu-card:hover .img-hover {
+    opacity: 1;
+  }
+
+  .menu-card:hover .img-default {
+    opacity: 0;
+  }
+
+  .menu-card h3 {
+    margin-top: 200px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: black;
+    margin-bottom: 20px;
+  }
+.menu-card h3:hover{
+  color: orange;
+}
+  .menu-card p {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 15px;
+  }
+
+  .menu-card a {
+    text-decoration: none;
+    color: #123123;
+    font-weight: 600;
+    font-size: 1.0rem;
+    transition: color 0.3s ease;
+  }
+
+  .menu-card a:hover {
+    color: #f2572d;
+  }
+
+
+  /* offer section */
+   .offers-section {
+      background: #e9f8f3;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offers-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Center Circle */
+    .offers-center {
+      background: #08352f;
+      color: #fff;
+      text-align: center;
+      border-radius: 50%;
+      width: 380px;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .offers-center h3 {
+      font-family: cursive;
+      color: #ff5a5f;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .offers-center h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .offers-center p {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .offers-center a {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fff;
+      color: #08352f;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .offers-center a:hover {
+      background: #ff5a5f;
+      color: #fff;
+    }
+
+    /* Basket image */
+    .basket-img {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 300px;
+    }
+
+    /* Side Menus */
+    .offers-list {
+      width: 300px;
+    }
+
+    .offer-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .offer-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .offer-text h4 {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .offer-text p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .offer-text span {
+      display: block;
+      margin-top: 5px;
+      color: #ff5a5f;
+      font-weight: bold;
+    }
+
+    /* Background decorative images */
+    .top-left-img {
+      position: absolute;
+      top: 0px;
+      left: 0;
+      width: 130px;
+    }
+
+    .bottom-right-img {
+      position: absolute;
+      bottom: 0px;
+      right: 20px;
+      width: 160px;
+      height: 100px;
+      margin-bottom: 10px;
+    }
+
+    @media(max-width: 992px) {
+      .offers-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .offers-list {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .offer-item {
+        margin: 15px;
+      }
+    }
+
+
+
+
+/* title */
+
+.title {
+  text-align: center;
+  color: #e76f51;
+  font-family: 'Cursive';
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 70px;
+}
+
+.product-box {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s;
+  background: #fff;
+  position: relative;
+}
+
+.img-container {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+  display: block;
+}
+
+.hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+
+.product-box:hover .hover-img {
+  opacity: 1;
+}
+
+.product-box:hover .main-img {
+  opacity: 0;
+}
+
+.cart-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  background: rgba(255,255,255,0.9);
+  border-radius: 5px;
+  padding: 5px 10px;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-controls button {
+  background: #e76f51;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.cart-controls span {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-box:hover .cart-controls {
+  display: flex;
+}
+
+.product-info {
+  padding: 10px;
+  text-align: center;
+}
+
+.price {
+  color: #e76f51;
+  font-weight: bold;
+}
+
+.rating {
+  color: gold;
+  font-size: 14px;
+}
+
+.view-all-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.view-all-btn {
+  display: inline-block;
+  background-color: #e76f51;
+  color: white;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  margin-top: 20px;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.view-all-btn:hover {
+  background-color: #d4553f;
+  transform: translateY(-2px);
+}
+
+
+/* working section */
+
+.process-section {
+  background-color: #ffeef0;
+  text-align: center;
+  padding: 60px 20px;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.process-subtitle {
+  color: #e76f51;
+  font-family: 'Cursive';
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.process-title {
+  color: #1d2b27;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.process-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.process-box {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.process-box.reverse {
+  flex-direction: column;
+}
+
+.process-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #f4d1cb;
+  margin: 15px 0;
+}
+
+.process-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.process-year {
+  background-color: #e76f51;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.process-heading {
+  font-size: 16px;
+  color: #1d2b27;
+  margin: 6px 0;
+}
+
+.process-desc {
+  font-size: 14px;
+  color: #555;
+  max-width: 180px;
+}
+
+
+
+
+/* why section */
+
+    .why-choose {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #fff8f5;
+      margin-top: 20px;
+    }
+
+    .choose-subtitle {
+      font-family: 'Cursive';
+      color: #e76f51;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .choose-title {
+      font-size: 32px;
+      color: #1d2b27;
+      margin-bottom: 40px;
+    }
+
+    .choose-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 60px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-box {
+      display: grid;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      padding: 30px 20px;
+      text-align: center;
+      max-width: 280px;
+      transition: transform 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      background-color: rgba(255, 157, 0, 0.856);
+    }
+
+    .feature-box img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+   
+    }
+ .feature-box img:hover{
+  width: 80px;
+ }
+
+    .feature-box h4 {
+      font-size: 18px;
+      color: #1d2b27;
+      margin-bottom: 10px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 40px;
+    
+    }
+
+    .image-gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+     border: 2px solid black;
+    }
+
+    .gallery-overlay {
+      position: relative;
+    }
+
+    .gallery-overlay img {
+      filter: brightness(0.6);
+    }
+
+    .gallery-overlay .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      border: 2px solid black;
+      border-radius: 10px;
+      justify-content: center;
+    }
+
+    .gallery-overlay .overlay span {
+      font-size: 40px;
+      color: white;
+      background-color: rgba(255, 87, 34, 0.9);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .see-gallery {
+      margin-top: 20px;
+    }
+
+    .see-gallery a {
+      color: #e76f51;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .see-gallery p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .see-gallery span {
+      color: #e76f51;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .image-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+/* 
+    last section */
+
+    .last-section {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 400px;
+}
+
+.last-section .left,
+.last-section .right {
+  flex: 1;
+  padding: 60px 40px;
+  color: #fff;
+}
+
+.last-section .left {
+  background-color: #2f150b; /* dark brown */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+
+
+.last-section .right {
+  background-color: #15332f; /* dark green */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.last-section .tagline {
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  color: #fca17d;
+  margin-bottom: 10px;
+}
+
+
+
+.last-section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.last-section .description {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+
+
+}
+
+.last-section .button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: white;
+  color: #2f150b;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.last-section .button:hover {
+  background-color: rgb(255, 170, 0);
+}
+
+.last-section form {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  gap: 10px;
+}
+
+.last-section form input[type="email"] {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+}
+
+.last-section form button {
+  padding: 12px 20px;
+  background-color: #fff;
+  color: #15332f;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.last-section form button:hover {
+  background-color: rgb(255, 200, 0);
+}
+
+@media (max-width: 768px) {
+  .last-section {
+    flex-direction: column;
+  }
+
+  .last-section .left,
+  .last-section .right {
+    width: 100%;
+    padding: 40px 20px;
+  }
+
+  .last-section form {
+    flex-direction: column;
+  }
+
+  .last-section form input,
+  .last-section form button {
+    width: 100%;
+  }
+}
+</style>
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <section class="hero-slider">
+    <!-- Slides with data-content -->
+    <div class="slide active" 
+         style="background-image: url('20250831_1300_Futuristic Digital Growth Scene_remix_01k3zgesb7f5xs0hhp591mjynt.png');"
+         data-content='{"subheading":"Special Offers","title":"SIMPLE. CLASSIC. DELICIOUS.","desc":"DELIVERY AND PICK UP OPTIONS","btn":"ORDER NOW →"}'>
+    </div>
+
+    <div class="slide" 
+         style="background-image: url('20250913_1913_Futuristic SEO Collaboration_simple_compose_01k51n0bcvec090kbe01h75qxg.png');"
+         data-content='{"subheading":"Fresh & Hot","title":"ENJOY EVERY BITE","desc":"TASTE THE DIFFERENCE","btn":"SHOP TODAY →"}'>
+    </div>
+
+    <div class="slide" 
+         style="background-image: url('20250831_1322_Bold Corporate Instagram Post_remix_01k3zhqbq5edrsh4sh04a1vgzb.png');"
+         data-content='{"subheading":"Limited Time","title":"FRESHLY BAKED DAILY","desc":"FAST DELIVERY AVAILABLE","btn":"GRAB DEAL →"}'>
+    </div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <p class="subheading">Special Offers</p>
+      <h1>SIMPLE. CLASSIC. DELICIOUS.</h1>
+      <p class="description">DELIVERY AND PICK UP OPTIONS</p>
+      <a href="#" class="order-btn">ORDER NOW →</a>
+    </div>
+
+    <!-- Arrows -->
+    <button class="arrow prev">&#10094;</button>
+    <button class="arrow next">&#10095;</button>
+  </section>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+    const slider = document.querySelector('.hero-slider');
+    const heroContent = document.querySelector('.hero-content');
+    let index = 0;
+    const slicesCount = 8; 
+
+    function createSlices(imgUrl) {
+      const old = slider.querySelector('.slice-overlay');
+      if (old) old.remove();
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('slice-overlay');
+
+      for (let i = 0; i < slicesCount; i++) {
+        const slice = document.createElement('div');
+        slice.classList.add('slice');
+
+        slice.style.backgroundImage = `url('${imgUrl}')`;
+
+        const position = (i / (slicesCount - 1)) * 100;
+        slice.style.backgroundPosition = `${position}% center`;
+
+        slice.style.animationDelay = `${i * 0.10}s`;
+
+        overlay.appendChild(slice);
+      }
+
+      slider.appendChild(overlay);
+
+      setTimeout(() => {
+        overlay.remove();
+      }, 1600);
+    }
+
+    function updateContent(slide) {
+      const data = JSON.parse(slide.getAttribute("data-content"));
+      heroContent.querySelector(".subheading").textContent = data.subheading;
+      heroContent.querySelector("h1").textContent = data.title;
+      heroContent.querySelector(".description").textContent = data.desc;
+      heroContent.querySelector(".order-btn").textContent = data.btn;
+    }
+
+    function showSlide(i) {
+      const nextSlide = slides[i];
+      const imgFullUrl = nextSlide.style.backgroundImage.slice(5, -2);
+      createSlices(imgFullUrl);
+
+      slides.forEach(sl => sl.classList.remove('active'));
+      nextSlide.classList.add('active');
+
+      updateContent(nextSlide);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    });
+
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 7000);
+  </script>
+  
+<!-- about section  -->
+ <section class="about-section">
+    <div class="container">
+      <div class="left">
+        <div class="image-circle">
+          <img src="mainimg.png" alt="Pastries" class="pastries"/>
+        </div>
+        <img src="premium.png" alt="Premium Badge" class="badge"/>
+      </div>
+      <div class="right">
+        <div class="text-block">
+          <span class="about-label">About Us</span>
+          <h1 class="title">ENJOY THE PURE BITE</h1>
+          <p class="subtitle">Natural desserts for every taste.</p>
+          <p class="para">
+            All of our cakes are baked from scratch daily, nothing is ever frozen, and we only use the highest quality local ingredients.
+          </p>
+          <p class="para">
+            We offer a variety of breads, including classic favourites like baguettes and dinner rolls, as well as more unique flavors like garlic and herb or sun-dried tomato.
+          </p>
+          <a href="#" class="btn">LEARN MORE →</a>
+        </div>
+        <img src="cookies.png" alt="Cookie" class="cookie"/>
+        <img src="cookies.png" alt="Chocolate" class="choco choco1"/>
+        <div class="back-to-top">BACK TO TOP ↑</div>
+      </div>
+    </div>
+  </section>
+    
+
+  <!-- feature section  -->
+
+
+ <section class="features">
+  <div class="feature-box">
+    <div class="icon">
+      <i class="fa-solid fa-truck-fast"></i>
+    </div>
+    <div class="content">
+      <h3>SHIPPING NATIONWIDE</h3>
+      <p>Bakévo is now shipping our three best-selling cakes anywhere in the Continental United States!</p>
+    </div>
+  </div>
+
+  <div class="feature-box">
+    <div class="icon">
+      <i class="fa-solid fa-box"></i>
+    </div>
+    <div class="content">
+      <h3>LOCAL DELIVERY</h3>
+      <p>We deliver locally to homes and businesses near our stores in California and Texas.</p>
+    </div>
+  </div>
+
+  <div class="feature-box">
+    <div class="icon">
+      <i class="fa-solid fa-store"></i>
+    </div>
+    <div class="content">
+      <h3>BEST QUALITY</h3>
+      <p>Our classic treats are made daily in our 25 bakeries, using only the freshest &amp; finest ingredients.</p>
+    </div>
+  </div>
+</section>
+ 
+
+<!-- menu section -->
+ <section class="menu">
+  <div class="menu-header">
+    <p class="subtitle">Our Menu</p>
+    <h2>ENJOY THE BEST FOOD<br>DELICIOUS</h2>
+  </div>
+
+  <div class="menu-grid">
+
+    <!-- Card 1 -->
+    <div class="menu-card">
+      <div class="image-box">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/cake-1.png" alt="Decorated Cake" class="img-default">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/cake-1-hover.png" alt="Decorated Cake Hover" class="img-hover">
+      </div>
+      <h3>DECORATED CAKES</h3>
+      <p>These decorated cakes are ready to order from any of our bakeries!</p>
+      <a href="#">SHOP NOW <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="menu-card">
+      <div class="image-box">
+        <img src="cookies.png" alt="Cupcakes" class="img-default">
+        <img src="premium.png" alt="Cupcakes Hover" class="img-hover">
+      </div>
+      <h3>FILLED CUPCAKES</h3>
+      <p>We have everything you need, shop our collection now! Great quality. Fast delivery.</p>
+      <a href="#">SHOP NOW <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="menu-card">
+      <div class="image-box">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/cookie-1.png" alt="Cookies" class="img-default">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/cookie-1-hover.png" alt="Cookies Hover" class="img-hover">
+      </div>
+      <h3>COOKIE CAKES</h3>
+      <p>Place an order online, call, or visit your local store to place a custom order.</p>
+      <a href="#">SHOP NOW <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="menu-card">
+      <div class="image-box">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/seasonal-1.png" alt="Seasonal Cakes" class="img-default">
+        <img src="https://demo2.themelexus.com/bakevo/wp-content/uploads/2023/04/seasonal-1-hover.png" alt="Seasonal Cakes Hover" class="img-hover">
+      </div>
+      <h3>SEASONAL CAKES</h3>
+      <p>These decorated cakes are ready to order from any of our bakeries!</p>
+      <a href="#">SHOP NOW <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- offer section -->
+
+ <section class="offers-section">
+    <!-- Decorative Images -->
+    <img src="https://images.unsplash.com/photo-1617196034696-d8c2f11e3a89?auto=format&fit=crop&w=200&q=80" class="top-left-img" alt="Bread">
+    <img src="cookies.png" class="bottom-right-img" alt="Cookies">
+
+    <div class="offers-container">
+      
+      <!-- Left side -->
+      <div class="offers-list">
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1606313564200-1be27d03df29?auto=format&fit=crop&w=80&q=80" alt="Cupcake">
+          <div class="offer-text">
+            <h4>Cupcake</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1608198093002-c6d8713c5d52?auto=format&fit=crop&w=80&q=80" alt="Chocolate Croissant">
+          <div class="offer-text">
+            <h4>Chocolate Croissant</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1617196034787-92a69f8f2992?auto=format&fit=crop&w=80&q=80" alt="Tiramisu Baked">
+          <div class="offer-text">
+            <h4>Tiramisu Baked</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center -->
+      <div class="offers-center">
+        <h3>Special</h3>
+        <h2>BEST OFFERS</h2>
+        <p>Add to our story and order a batch today!</p>
+        <a href="#">VIEW OUR MENU →</a>
+        <img src="https://images.unsplash.com/photo-1608198093002-c6d8713c5d52?auto=format&fit=crop&w=400&q=80" class="basket-img" alt="Basket">
+      </div>
+
+      <!-- Right side -->
+      <div class="offers-list">
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1607083207094-9a3f70b0ebaf?auto=format&fit=crop&w=80&q=80" alt="Fragrant Donuts">
+          <div class="offer-text">
+            <h4>Fragrant Donuts</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1607082349566-f6c96d8c1cf9?auto=format&fit=crop&w=80&q=80" alt="Biscuits Pineapple Jam">
+          <div class="offer-text">
+            <h4>Biscuits Pineapple Jam</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+        <div class="offer-item">
+          <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=80&q=80" alt="Apple Pie">
+          <div class="offer-text">
+            <h4>Apple Pie</h4>
+            <p>Thinly sliced bread brushed with olive oil and toasted</p>
+            <span>$17.95</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<!-- 
+title page -->
+
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Grid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2 class="title">Top Picks</h2>
+  <p class="subtitle">FRESH BAKED PIES, SHIPPED NATIONWIDE.</p>
+
+  <div class="product-grid">
+    <!-- 1 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+1" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+1" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Fresh Bread</h3>
+        <p class="price">$75.95</p>
+        <div class="rating">★★★☆☆ (5)</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+2" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+2" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Chocolate Croissant</h3>
+        <p class="price">$150.50</p>
+        <div class="rating">★★★★★ (5)</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+3" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+3" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Rye Bread Loaf</h3>
+        <p class="price">$120.00</p>
+        <div class="rating">★★★★☆ (5)</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+4" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+4" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Delicious Bagel</h3>
+        <p class="price">$114.17</p>
+        <div class="rating">★★★★★ (5)</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+5" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+5" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Banana Muffin</h3>
+        <p class="price">$90.00</p>
+        <div class="rating">★★★★☆ (5)</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+6" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+6" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Walnut Cookie</h3>
+        <p class="price">$60.00</p>
+        <div class="rating">★★★☆☆ (5)</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="https://via.placeholder.com/300?text=Image+7" class="main-img">
+        <img src="https://via.placeholder.com/300?text=Hover+7" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Blueberry Pie</h3>
+        <p class="price">$180.00</p>
+        <div class="rating">★★★★★ (5)</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-box">
+      <div class="img-container">
+        <img src="premium.png" class="main-img">
+        <img src="cookies.png" class="hover-img">
+        <div class="cart-controls">
+          <button>-</button>
+          <span>0</span>
+          <button>+</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Apple Tart</h3>
+        <p class="price">$130.00</p>
+        <div class="rating">★★★★☆ (5)</div>
+      </div>
+    </div>
+
+  </div>
+
+    <div class="view-all-container">
+      <a href="products.html" class="view-all-btn">View All Items</a>
+  
+  </div>
+
+  <script>
+    const cartButtons = document.querySelectorAll('.product-box');
+
+cartButtons.forEach((box) => {
+  const minus = box.querySelector('button:first-child');
+  const plus = box.querySelector('button:last-child');
+  const count = box.querySelector('span');
+
+  let qty = 0;
+
+  minus.addEventListener('click', () => {
+    if (qty > 0) qty--;
+    count.textContent = qty;
+  });
+
+  plus.addEventListener('click', () => {
+    qty++;
+    count.textContent = qty;
+  });
+});
+
+  </script>
+
+<!-- working section --><section class="process-section">
+  <h3 class="process-subtitle">Our Process</h3>
+  <h2 class="process-title">OUR WORKING PROCESS</h2>
+
+  <div class="process-container">
+    
+    <!-- Box 1: Image on top -->
+    <div class="process-box">
+      <div class="process-img">
+        <img src="https://via.placeholder.com/200" alt="Cake">
+      </div>
+      <div class="process-year">1982</div>
+      <h4 class="process-heading">THE FIRST CAKES</h4>
+      <p class="process-desc">Nunc consequat interdum varius sit amet mattis vulputate enim nulla.</p>
+    </div>
+
+    <!-- Box 2: Text on top -->
+    <div class="process-box reverse">
+      <div class="process-year">1992</div>
+      <h4 class="process-heading">PASSION FOR BREAD</h4>
+      <p class="process-desc">Nunc consequat interdum varius sit amet mattis vulputate enim nulla.</p>
+      <div class="process-img">
+        <img src="https://via.placeholder.com/200" alt="Bread">
+      </div>
+    </div>
+
+    <!-- Box 3: Image on top -->
+    <div class="process-box">
+      <div class="process-img">
+        <img src="https://via.placeholder.com/200" alt="Shop">
+      </div>
+      <div class="process-year">2002</div>
+      <h4 class="process-heading">FIND A NICHE</h4>
+      <p class="process-desc">Nunc consequat interdum varius sit amet mattis vulputate enim nulla.</p>
+    </div>
+
+    <!-- Box 4: Text on top -->
+    <div class="process-box reverse">
+      <div class="process-year">2023</div>
+      <h4 class="process-heading">DELIVERY SHIPPING</h4>
+      <p class="process-desc">Nunc consequat interdum varius sit amet mattis vulputate enim nulla.</p>
+      <div class="process-img">
+        <img src="https://via.placeholder.com/200" alt="Delivery">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  
+<!-- why choose section -->
+
+<section class="why-choose">
+    <div class="choose-header">
+      <p class="choose-subtitle">Why Choose Us</p>
+      <h2 class="choose-title">WHY CHOOSE BAKEVO?</h2>
+    </div>
+
+ <div class="choose-features">
+  <div class="feature-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Ingredient Icon">
+    <h4>FIRST CLASS INGREDIENTS</h4>
+    <p>We do not use preservatives, additives, or battery-farm eggs. Most of our ingredients come from Europe.</p>
+  </div>
+
+  <div class="feature-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/819/819814.png" alt="Flavour Icon">
+    <h4>GENUINE FLAVOUR</h4>
+    <p>We bake the way it should be done. Using real flour, eggs and sugar. And we are proud of it!</p>
+  </div>
+
+  <div class="feature-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Recipe Icon">
+    <h4>A UNIQUE RECIPE</h4>
+    <p>Our pastry chefs are utter perfectionists. Constantly tweaking recipes and inventing new sweets.</p>
+  </div>
+</div>
+
+
+    <div class="image-gallery">
+      <!-- Row 1 -->
+      <img src="https://source.unsplash.com/400x300/?pastry" alt="img1">
+      <img src="https://source.unsplash.com/400x300/?cake" alt="img2">
+      <img src="https://source.unsplash.com/400x300/?bread" alt="img3">
+      <div class="gallery-overlay">
+        <img src="https://source.unsplash.com/400x300/?baguette" alt="img4">
+        <div class="overlay">
+      
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <img src="https://source.unsplash.com/400x300/?baker" alt="img5">
+      <img src="https://source.unsplash.com/400x300/?dessert" alt="img6">
+      <img src="https://source.unsplash.com/400x300/?dough" alt="img7">
+      <img src="https://source.unsplash.com/400x300/?croissant" alt="img8">
+    </div>
+
+    <div class="see-gallery">
+      <a href="#">SEE ALL OUR GALLERY</a>
+      <p>Big or small, remember to tag your next <span>Bakevo</span> celebration!</p>
+    </div>
+  </section>
+
+
+  <!-- last section -->
+
+
+  <section class="last-section">
+    <div class="left">
+      <p class="tagline">Reward Program</p>
+      <h2>A REWARDS PROGRAM<br>THAT CELEBRATES YOU!</h2>
+      <p class="description">Get $5 off $10 when you sign up for <strong>BAKEOFAVORS!</strong></p>
+      <a href="#" class="button">DISCOVER NOW</a>
+    </div>
+    <div class="right">
+      <h2>GET THE SWEET SCOOP</h2>
+      <p class="description">Sign up to receive exclusive offers and be the first to know about seasonal specials, brand new treats, events and more!</p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">SUBSCRIBE →</button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>
